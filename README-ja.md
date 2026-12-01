@@ -47,15 +47,15 @@ GPU や model asset を bind する前に、deterministic な Emulator と CPU p
 経由で mount します。
 
 ```bash
-dotnet add package AIKernel.Control --version 0.1.3
+dotnet add package AIKernel.Control --version 0.3.0.1
 ```
 
 host の依存面を小さくしたい場合のみ、split package を直接導入します。
 
 ```bash
-dotnet add package AIKernel.Control.Core --version 0.1.3
-dotnet add package AIKernel.Control.CPU --version 0.1.3
-dotnet add package AIKernel.Control.Emulator --version 0.1.3
+dotnet add package AIKernel.Control.Core --version 0.3.0.1
+dotnet add package AIKernel.Control.CPU --version 0.3.0.1
+dotnet add package AIKernel.Control.Emulator --version 0.3.0.1
 ```
 
 repository surface を検証します。
@@ -245,15 +245,15 @@ dotnet build AIKernel.Control.slnx
 .NET host では標準 Control surface の入口 package を使用します。
 
 ```bash
-dotnet add package AIKernel.Control --version 0.1.3
+dotnet add package AIKernel.Control --version 0.3.0.1
 ```
 
 依存面を小さくしたい host だけが split package を直接導入します。
 
 ```bash
-dotnet add package AIKernel.Control.Core --version 0.1.3
-dotnet add package AIKernel.Control.CPU --version 0.1.3
-dotnet add package AIKernel.Control.Emulator --version 0.1.3
+dotnet add package AIKernel.Control.Core --version 0.3.0.1
+dotnet add package AIKernel.Control.CPU --version 0.3.0.1
+dotnet add package AIKernel.Control.Emulator --version 0.3.0.1
 ```
 
 Python wrapper は 0.1.3 public package line に同期した

@@ -61,16 +61,16 @@ model assets. Control does not vendor model weights; model assets should be
 mounted through VFS/ROM.
 
 ```bash
-dotnet add package AIKernel.Control --version 0.1.3
+dotnet add package AIKernel.Control --version 0.3.0.1
 ```
 
 Install the split packages directly only when a host intentionally wants a
 smaller dependency surface:
 
 ```bash
-dotnet add package AIKernel.Control.Core --version 0.1.3
-dotnet add package AIKernel.Control.CPU --version 0.1.3
-dotnet add package AIKernel.Control.Emulator --version 0.1.3
+dotnet add package AIKernel.Control.Core --version 0.3.0.1
+dotnet add package AIKernel.Control.CPU --version 0.3.0.1
+dotnet add package AIKernel.Control.Emulator --version 0.3.0.1
 ```
 
 Validate the repository surface:
@@ -253,7 +253,7 @@ Common project properties are centralized in `Directory.Build.props`.
 For .NET hosts:
 
 ```bash
-dotnet add package AIKernel.Control --version 0.1.3
+dotnet add package AIKernel.Control --version 0.3.0.1
 ```
 
 Python materials are published as the synchronized `aikernel-governance`

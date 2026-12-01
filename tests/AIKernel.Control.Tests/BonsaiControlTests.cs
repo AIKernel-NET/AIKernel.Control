@@ -53,33 +53,43 @@ public sealed class BonsaiControlTests
         var provider = new BonsaiBuiltInProvider(
             new Bonsai1BitCpuKernel(),
             observer);
-        var vfs = new BonsaiTestVfsProvider(
-            new Dictionary<string, byte[]>(StringComparer.Ordinal)
-            {
-                ["/sys/roms/bonsai-1.7b/config.json"] = Encoding.UTF8.GetBytes(
-                    """
-                    {
-                      "num_hidden_layers": 2,
-                      "hidden_size": 256,
-                      "num_attention_heads": 4,
-                      "vocab_size": 8,
-                      "context_length": 4
+        var files = new Dictionary<string, byte[]>(StringComparer.Ordinal)
+        {
+            ["/sys/roms/bonsai-1.7b/config.json"] = Encoding.UTF8.GetBytes(
+                """
+                {
+                  "num_hidden_layers": 2,
+                  "hidden_size": 256,
+                  "num_attention_heads": 4,
+                  "vocab_size": 8,
+                  "context_length": 4
+                }
+                """),
+            ["/sys/roms/bonsai-1.7b/tokenizer.json"] = Encoding.UTF8.GetBytes(
+                """
+                {
+                  "model": {
+                    "vocab": {
+                      "<unk>": 0,
+                      "hello": 1,
+                      "world": 2
                     }
-                    """),
-                ["/sys/roms/bonsai-1.7b/tokenizer.json"] = Encoding.UTF8.GetBytes(
-                    """
-                    {
-                      "model": {
-                        "vocab": {
-                          "<unk>": 0,
-                          "hello": 1,
-                          "world": 2
-                        }
-                      }
-                    }
-                    """)
-            });
+                  }
+                }
+                """)
+        };
+        var vfs = new BonsaiTestVfsProvider(files);
 
+        await Assert.ThrowsAsync<FileNotFoundException>(() => provider.InitializeAsync(vfs));
+        Assert.False(provider.IsInitialized);
+
+        var weightBytes = new byte[8 * Bonsai1BitCpuKernel.Q1BlockBytes];
+        for (var i = 0; i < weightBytes.Length; i += Bonsai1BitCpuKernel.Q1BlockBytes)
+        {
+            BinaryPrimitives.WriteUInt16LittleEndian(weightBytes.AsSpan(i, 2), BitConverter.HalfToUInt16Bits((Half)1));
+        }
+
+        files["/sys/roms/bonsai-1.7b/model.q1_0.bin"] = weightBytes;
         await provider.InitializeAsync(vfs);
         var result = await provider.ExecuteNodeAsync(
             new EmulatedExecutionNode(
@@ -126,10 +136,10 @@ public sealed class BonsaiControlTests
 
         public string Name => "Bonsai Test VFS";
 
-        public Task<IVfsSession> OpenSessionAsync(IVfsCredentials credentials)
+        public Task<IVfsSessionHandle> OpenSessionAsync(IVfsCredentials credentials)
         {
             ArgumentNullException.ThrowIfNull(credentials);
-            return Task.FromResult<IVfsSession>(new BonsaiTestVfsSession(files));
+            return Task.FromResult<IVfsSessionHandle>(new BonsaiTestVfsSession(files));
         }
 
         public Task<bool> IsAvailableAsync()
@@ -145,31 +155,19 @@ public sealed class BonsaiControlTests
     }
 
     private sealed class BonsaiTestVfsSession(
-        IReadOnlyDictionary<string, byte[]> files) : IVfsSession
+        IReadOnlyDictionary<string, byte[]> files) : IVfsSessionHandle, IReadableVfsSession
     {
         public string SessionId => "bonsai-test-session";
 
-        public Task<IVfsFile> ReadFileAsync(string path)
+        public Task<IReadableVfsFile> ReadReadableFileAsync(string path)
         {
             if (!files.TryGetValue(path, out var content))
             {
                 throw new FileNotFoundException(path, path);
             }
 
-            return Task.FromResult<IVfsFile>(new BonsaiTestVfsFile(path, content));
+            return Task.FromResult<IReadableVfsFile>(new BonsaiTestVfsFile(path, content));
         }
-
-        public Task<IVfsDirectory> GetDirectoryAsync(string path)
-            => throw new NotSupportedException();
-
-        public Task WriteFileAsync(string path, byte[] content)
-            => throw new NotSupportedException();
-
-        public Task DeleteAsync(string path)
-            => throw new NotSupportedException();
-
-        public Task<IVfsQueryResult> QueryAsync(IVfsQuery query)
-            => throw new NotSupportedException();
 
         public Task<bool> ExistsAsync(string path)
             => Task.FromResult(files.ContainsKey(path));

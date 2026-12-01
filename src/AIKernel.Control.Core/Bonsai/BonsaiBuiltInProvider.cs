@@ -3,9 +3,7 @@ using AIKernel.Abstractions.Providers;
 using AIKernel.Dtos.Control;
 using AIKernel.Dtos.Core;
 using AIKernel.Vfs;
-using System.Buffers.Binary;
 using System.Globalization;
-using System.Text;
 
 namespace AIKernel.Control.Core.Bonsai;
 
@@ -85,15 +83,24 @@ public sealed class BonsaiBuiltInProvider : IProvider
             .OpenSessionAsync(new BonsaiVfsCredentials())
             .ConfigureAwait(false);
 
-        var configJson = await ReadTextAsync(session, $"{ModelRoot}/config.json").ConfigureAwait(false);
-        var tokenizerJson = await ReadTextAsync(session, $"{ModelRoot}/tokenizer.json").ConfigureAwait(false);
+        if (session is not IReadableVfsSession readable)
+        {
+            throw new NotSupportedException("Bonsai ROM assets require a readable VFS session.");
+        }
+
+        var configJson = await ReadTextAsync(readable, $"{ModelRoot}/config.json").ConfigureAwait(false);
+        var tokenizerJson = await ReadTextAsync(readable, $"{ModelRoot}/tokenizer.json").ConfigureAwait(false);
 
         await ObserveAsync("bonsai.init", "Initializing", "Parsing topology and binding deterministic buffers.").ConfigureAwait(false);
 
         var config = BonsaiModelConfig.Parse(configJson);
         var tokenizer = BonsaiTokenizer.Parse(tokenizerJson);
-        var weightBytes = await TryReadBytesAsync(session, $"{ModelRoot}/model.q1_0.bin").ConfigureAwait(false)
-            ?? CreateDeterministicWeights(config, _kernel.Q1BlockElementCount, _kernel.Q1BlockByteCount);
+        var weightsFile = await readable.ReadReadableFileAsync($"{ModelRoot}/model.q1_0.bin").ConfigureAwait(false);
+        var weightBytes = await weightsFile.ReadAsync().ConfigureAwait(false);
+        if (weightBytes.Length == 0 || weightBytes.Length % _kernel.Q1BlockByteCount != 0)
+        {
+            throw new InvalidDataException("Bonsai weights must contain complete Q1_0 blocks.");
+        }
 
         var activationBuffer = new float[checked((int)Math.Min(int.MaxValue, config.EstimateActivationFloatCount()))];
         var logitsBuffer = new float[Math.Max(1, Math.Min(config.VocabularySize, tokenizer.VocabularySize))];
@@ -241,53 +248,11 @@ public sealed class BonsaiBuiltInProvider : IProvider
     }
 
     private static async Task<string> ReadTextAsync(
-        IVfsSession session,
+        IReadableVfsSession session,
         string path)
     {
-        var file = await session.ReadFileAsync(path).ConfigureAwait(false);
+        var file = await session.ReadReadableFileAsync(path).ConfigureAwait(false);
         return await file.ReadAsTextAsync().ConfigureAwait(false);
-    }
-
-    private static async Task<byte[]?> TryReadBytesAsync(
-        IVfsSession session,
-        string path)
-    {
-        try
-        {
-            var file = await session.ReadFileAsync(path).ConfigureAwait(false);
-            return await file.ReadAsync().ConfigureAwait(false);
-        }
-        catch (FileNotFoundException)
-        {
-            return null;
-        }
-    }
-
-    private static byte[] CreateDeterministicWeights(
-        BonsaiModelConfig config,
-        int blockElementCount,
-        int blockByteCount)
-    {
-        var rowCount = Math.Max(1, Math.Min(config.VocabularySize, 4096));
-        var columnCount = Math.Max(blockElementCount, RoundUp(config.HiddenSize, blockElementCount));
-        var blocksPerRow = columnCount / blockElementCount;
-        var weights = new byte[checked(rowCount * blocksPerRow * blockByteCount)];
-
-        for (var row = 0; row < rowCount; row++)
-        {
-            for (var block = 0; block < blocksPerRow; block++)
-            {
-                var offset = ((row * blocksPerRow) + block) * blockByteCount;
-                BinaryPrimitives.WriteUInt16LittleEndian(weights.AsSpan(offset, sizeof(ushort)), HalfToUInt16((Half)1.0f));
-
-                for (var i = sizeof(ushort); i < blockByteCount; i++)
-                {
-                    weights[offset + i] = unchecked((byte)((row * 131 + block * 17 + i * 29) & 0xFF));
-                }
-            }
-        }
-
-        return weights;
     }
 
     private static int ArgMax(ReadOnlySpan<float> values)
@@ -313,14 +278,6 @@ public sealed class BonsaiBuiltInProvider : IProvider
         => node.Metadata.TryGetValue(key, out var value)
             ? value
             : fallback;
-
-    private static int RoundUp(
-        int value,
-        int multiple)
-        => ((value + multiple - 1) / multiple) * multiple;
-
-    private static ushort HalfToUInt16(Half value)
-        => BitConverter.HalfToUInt16Bits(value);
 
     private sealed class BonsaiVfsCredentials : IVfsCredentials
     {
