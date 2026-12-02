@@ -1,5 +1,7 @@
 # AIKernel.Control
 
+方針、CPU、GPU、エミュレーション、診断を扱うControl Planeの現行パッケージは `0.3.0.1` です。
+
 [English README](README.md)
 
 AIKernel.Core が生成する意味論的 Execution を、CPU / GPU / Emulator などの
@@ -36,9 +38,7 @@ Runtime 依存になることを防ぎます。
 Control は AIKernel.Demo に依存しません。Demo は Control を利用する側であり、
 Control は独立した Runtime Surface として動作します。
 
-AIKernel.Control 0.1.3 は AIKernel.Core 0.1.3 と同じ開発方針に従います。
-NuGet package と同期した Python wrapper を公開し、local development package には
-`0.1.3-dev{build-number}` を使います。
+NuGet の現行系列は 0.3.0.1 です。PyPI の aikernel-governance は独立した版管理です。
 
 ## クイックスタート
 
@@ -47,15 +47,15 @@ GPU や model asset を bind する前に、deterministic な Emulator と CPU p
 経由で mount します。
 
 ```bash
-dotnet add package AIKernel.Control --version 0.1.3
+dotnet add package AIKernel.Control --version 0.3.0.1
 ```
 
 host の依存面を小さくしたい場合のみ、split package を直接導入します。
 
 ```bash
-dotnet add package AIKernel.Control.Core --version 0.1.3
-dotnet add package AIKernel.Control.CPU --version 0.1.3
-dotnet add package AIKernel.Control.Emulator --version 0.1.3
+dotnet add package AIKernel.Control.Core --version 0.3.0.1
+dotnet add package AIKernel.Control.CPU --version 0.3.0.1
+dotnet add package AIKernel.Control.Emulator --version 0.3.0.1
 ```
 
 repository surface を検証します。
@@ -245,15 +245,15 @@ dotnet build AIKernel.Control.slnx
 .NET host では標準 Control surface の入口 package を使用します。
 
 ```bash
-dotnet add package AIKernel.Control --version 0.1.3
+dotnet add package AIKernel.Control --version 0.3.0.1
 ```
 
 依存面を小さくしたい host だけが split package を直接導入します。
 
 ```bash
-dotnet add package AIKernel.Control.Core --version 0.1.3
-dotnet add package AIKernel.Control.CPU --version 0.1.3
-dotnet add package AIKernel.Control.Emulator --version 0.1.3
+dotnet add package AIKernel.Control.Core --version 0.3.0.1
+dotnet add package AIKernel.Control.CPU --version 0.3.0.1
+dotnet add package AIKernel.Control.Emulator --version 0.3.0.1
 ```
 
 Python wrapper は 0.1.3 public package line に同期した

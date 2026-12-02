@@ -1,5 +1,7 @@
 # AIKernel.Control
 
+The current Control Plane packages for policy, CPU, GPU, emulation, and diagnostics are `0.3.0.1`.
+
 [日本語 README](README-ja.md)
 
 AIKernel.Core が生成する意味論的 Execution を、CPU/GPU/Emulator などの
@@ -37,9 +39,7 @@ dependency.
 Control does not depend on AIKernel.Demo. Demo projects consume Control as an
 independent runtime surface.
 
-AIKernel.Control 0.1.3 follows the same development policy as
-AIKernel.Core 0.1.3. The line publishes NuGet packages and a synchronized
-Python wrapper. Local development packages use `0.1.3-dev{build-number}`.
+The current NuGet series is 0.3.0.1. The aikernel-governance Python wrapper has its own package version.
 
 ## Concept Elevation
 
@@ -61,16 +61,16 @@ model assets. Control does not vendor model weights; model assets should be
 mounted through VFS/ROM.
 
 ```bash
-dotnet add package AIKernel.Control --version 0.1.3
+dotnet add package AIKernel.Control --version 0.3.0.1
 ```
 
 Install the split packages directly only when a host intentionally wants a
 smaller dependency surface:
 
 ```bash
-dotnet add package AIKernel.Control.Core --version 0.1.3
-dotnet add package AIKernel.Control.CPU --version 0.1.3
-dotnet add package AIKernel.Control.Emulator --version 0.1.3
+dotnet add package AIKernel.Control.Core --version 0.3.0.1
+dotnet add package AIKernel.Control.CPU --version 0.3.0.1
+dotnet add package AIKernel.Control.Emulator --version 0.3.0.1
 ```
 
 Validate the repository surface:
@@ -253,7 +253,7 @@ Common project properties are centralized in `Directory.Build.props`.
 For .NET hosts:
 
 ```bash
-dotnet add package AIKernel.Control --version 0.1.3
+dotnet add package AIKernel.Control --version 0.3.0.1
 ```
 
 Python materials are published as the synchronized `aikernel-governance`
