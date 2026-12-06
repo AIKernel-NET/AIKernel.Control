@@ -1,0 +1,75 @@
+{
+  "module": "aikernel_governance",
+  "assemblies": [
+    {
+      "package": "aikernel.abstractions",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Abstractions.dll",
+      "packageSha256": "6cb5f9337b18a7cd54bfdba3210f62ba68889f4f421cdc2785f3af6ee02dba93",
+      "sha256": "3ae873024d38558bc0752a269b13f32f4efd92aa4fa852a3b3b1a159d933469e"
+    },
+    {
+      "package": "aikernel.common",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Common.dll",
+      "packageSha256": "113b9e768985e3f3774505dbf2fbc54a58047d28a05935c13a5aebdd9e32a278",
+      "sha256": "9d4f57b03ae67ee579e2af6083d2a919e574fa18f5abf66356653e9900b1ca22"
+    },
+    {
+      "package": "aikernel.control.core",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Control.Core.dll",
+      "packageSha256": "ef38e16ac41b025d5d793d616330d6ba1a89fde581c1beed3b7520a7130aa9a8",
+      "sha256": "7c2385fb37f12ca754daf42e1d2d4441a3c1c56733ed6d9c92d44d16327e4a3a"
+    },
+    {
+      "package": "aikernel.control.cpu",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Control.CPU.dll",
+      "packageSha256": "e8f17a3401896d329b2e3be9a57eb52676e547beda36a2b2e2b45f7ec97fcb3f",
+      "sha256": "f91c09bf2a82b4ebf13a69739d8cfad8001f6dbd7cf613d3dd0f442bfd6b6fda"
+    },
+    {
+      "package": "aikernel.control.diagnostics",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Control.Diagnostics.dll",
+      "packageSha256": "5ac14a6fab0ba3778a8f04bc5cbc270c1185ffc17c06be02088424fea7247992",
+      "sha256": "e71cd8391da7413ce4c34933be4d5af6b16560462b6b5c6fba41fcde19ddf886"
+    },
+    {
+      "package": "aikernel.control.emulator",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Control.Emulator.dll",
+      "packageSha256": "de4b1d81b08335f84082289f1ac3b542507d5c887c564c65482c725ea64febe6",
+      "sha256": "7f9fba5e89d026eec9246c0c2896f82ded0923a91d6b5e801d2cad683276a466"
+    },
+    {
+      "package": "aikernel.control.gpu",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Control.GPU.dll",
+      "packageSha256": "57d5d2be952376948cfac83738376b959d404a0e2f2e530cdcd994b357408a93",
+      "sha256": "6f30c25f464e62bd2e8bf7866d0dc272806d6f8567447bb2e9d495d3066106f0"
+    },
+    {
+      "package": "aikernel.core",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Core.dll",
+      "packageSha256": "b7b9c28297e1fe328f22b5f441c285889a606e14b6eb6f0a294c58824552dc9b",
+      "sha256": "d2cf7f718c8ef6aed576ea4651db9fcedb72389a8542b40425e97067d7087c89"
+    },
+    {
+      "package": "aikernel.dtos",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Dtos.dll",
+      "packageSha256": "d566f533fc83be2c5242f4913372e4219206995132360eee8bfa7dd170d41c95",
+      "sha256": "4e96a87db0f451f076874c90586d39ff28b378a1288e21664939d4fe5414d7b4"
+    },
+    {
+      "package": "aikernel.enums",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Enums.dll",
+      "packageSha256": "24946e905f1d552e4e8a5eef4684c0db5b0de2198c787a973fde6afe4d2acbe6",
+      "sha256": "e16423b0e939a2de05dbc01ae69c734ae3ec7725add3975c410700bd6949e5c2"
+    }
+  ]
+}

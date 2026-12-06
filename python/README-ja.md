@@ -103,3 +103,5 @@ py -m pytest python\tests
 PyPI publishing は repository の GitHub Actions workflow が release tag を契機に
 Trusted Publishing で実行します。Python 側の試作を行う場合も managed assemblies
 の薄い wrapper に留め、CTG Gate rule を Python code に追加しないでください。
+
+Git からの初回ビルドでは、NuGet.org から管理 DLL を取得して SHA-256 を照合します。このディレクトリで直接テストを実行する場合は、先に `python restore_managed.py` を実行してください。公開済み wheel とソース配布には DLL が同梱されています。

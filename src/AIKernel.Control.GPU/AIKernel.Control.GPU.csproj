@@ -5,8 +5,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AIKernel.Dtos" Version="$(AIKernelContractPackageVersion)" />
-    <PackageReference Include="AIKernel.Enums" Version="$(AIKernelContractPackageVersion)" />
+    <PackageReference Include="AIKernel.Dtos" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Enums" Version="[0.4.0]" />
     <ProjectReference Include="..\AIKernel.Control.Core\AIKernel.Control.Core.csproj" />
   </ItemGroup>
 </Project>

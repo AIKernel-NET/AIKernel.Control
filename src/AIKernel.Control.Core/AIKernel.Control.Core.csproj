@@ -5,12 +5,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AIKernel.Abstractions" Version="$(AIKernelContractPackageVersion)" />
+    <PackageReference Include="AIKernel.Abstractions" Version="[0.4.0]" />
     <ProjectReference Include="$(AIKernelCommonSourceProject)" Condition="'$(AIKernelCommonSourceProject)' != ''" />
-    <PackageReference Condition="'$(AIKernelCommonSourceProject)' == ''" Include="AIKernel.Common" Version="$(AIKernelCorePackageVersion)" />
-    <PackageReference Include="AIKernel.Core" Version="$(AIKernelCorePackageVersion)" />
-    <PackageReference Include="AIKernel.Dtos" Version="$(AIKernelContractPackageVersion)" />
-    <PackageReference Include="AIKernel.Enums" Version="$(AIKernelContractPackageVersion)" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.8" />
+    <PackageReference Condition="'$(AIKernelCommonSourceProject)' == ''" Include="AIKernel.Common" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Core" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Dtos" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Enums" Version="[0.4.0]" />
+
   </ItemGroup>
 </Project>

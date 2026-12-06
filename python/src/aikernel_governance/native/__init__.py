@@ -12,8 +12,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-_CONTROL_PACKAGE_VERSION = "0.1.3"
-_CONTRACT_PACKAGE_VERSION = "0.1.3"
+_CONTROL_PACKAGE_VERSION = "0.4.0"
+_CONTRACT_PACKAGE_VERSION = "0.4.0"
 _ASSEMBLIES = (
     "AIKernel.Abstractions.dll",
     "AIKernel.Dtos.dll",
@@ -157,7 +157,7 @@ def _native_root() -> Path:
 
 def _resolve_nuget_assembly(name: str) -> Path | None:
     package, version = _ASSEMBLY_PACKAGES[name]
-    candidate = _nuget_root() / package.lower() / version / "lib" / "net10.0" / name
+    candidate = _nuget_root() / package.lower() / version / "lib" / "net11.0" / name
     if candidate.exists():
         return candidate
     return None

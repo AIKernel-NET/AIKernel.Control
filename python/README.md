@@ -105,3 +105,5 @@ py -m pytest python\tests
 PyPI publishing is handled by the repository GitHub Actions workflow on release
 tags using Trusted Publishing. Keep Python experiments thin over the managed
 assemblies and do not add CTG Gate rules to Python code.
+
+When building from a Git checkout, the first build restores the managed assemblies from NuGet.org and verifies their SHA-256 hashes. To run tests directly from the checkout, run `python restore_managed.py` in this directory first. Published wheels and source distributions contain the assemblies.
