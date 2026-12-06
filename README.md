@@ -1,6 +1,6 @@
 # AIKernel.Control
 
-The current Control Plane packages for policy, CPU, GPU, emulation, and diagnostics are `0.3.0.1`.
+The Control Plane packages for policy, CPU, GPU, emulation, and diagnostics target .NET 11 in version 0.4.0.
 
 [日本語 README](README-ja.md)
 
@@ -17,10 +17,7 @@ In the AIOS SDK, AIKernel.Control is the governance, security, and physical
 execution layer. It lets an AIOS distribution map semantic graphs onto explicit
 policies, deterministic schedulers, diagnostics, and execution engines.
 
-AIKernel also provides an official AIOS distribution, codenamed
-**AIKernel.Monolith**. Monolith has begun development as the standard AIOS that
-will integrate the governance and control-plane layer with the rest of the SDK
-after the 0.1.x line stabilizes.
+Install the [AIKernel.Monolith 0.0.0 preview for Linux x64](https://aikernel.net/en/guides/0-4-0/monolith/) from the official signed catalog using aik CLI 0.4.0.
 
 ## Repository Role
 
@@ -39,7 +36,7 @@ dependency.
 Control does not depend on AIKernel.Demo. Demo projects consume Control as an
 independent runtime surface.
 
-The current NuGet series is 0.3.0.1. The aikernel-governance Python wrapper has its own package version.
+For Python 3.11 or later, install [aikernel-governance 0.4.0](https://pypi.org/project/aikernel-governance/0.4.0/).
 
 ## Concept Elevation
 
@@ -61,16 +58,16 @@ model assets. Control does not vendor model weights; model assets should be
 mounted through VFS/ROM.
 
 ```bash
-dotnet add package AIKernel.Control --version 0.3.0.1
+dotnet add package AIKernel.Control --version 0.4.0
 ```
 
 Install the split packages directly only when a host intentionally wants a
 smaller dependency surface:
 
 ```bash
-dotnet add package AIKernel.Control.Core --version 0.3.0.1
-dotnet add package AIKernel.Control.CPU --version 0.3.0.1
-dotnet add package AIKernel.Control.Emulator --version 0.3.0.1
+dotnet add package AIKernel.Control.Core --version 0.4.0
+dotnet add package AIKernel.Control.CPU --version 0.4.0
+dotnet add package AIKernel.Control.Emulator --version 0.4.0
 ```
 
 Validate the repository surface:
@@ -147,12 +144,7 @@ See [CTG Control integration](docs/development/control-ctg.md).
 
 ## Python Wrapper Reference
 
-`aikernel-governance` is the reserved Python wrapper name for the public
-governance surface of AIKernel.Control.
-
-The 0.1.3 development line publishes a synchronized PyPI wrapper. Existing
-Python materials remain in the repository for reference and future scheduled
-Python releases only.
+The published `aikernel-governance` package exposes the AIKernel.Control governance APIs to Python.
 
 It exposes the C# package boundary as a single Python API:
 
@@ -253,11 +245,12 @@ Common project properties are centralized in `Directory.Build.props`.
 For .NET hosts:
 
 ```bash
-dotnet add package AIKernel.Control --version 0.3.0.1
+dotnet add package AIKernel.Control --version 0.4.0
 ```
 
-Python materials are published as the synchronized `aikernel-governance`
-wrapper for the 0.1.3 public package line.
+```bash
+python -m pip install aikernel-governance==0.4.0
+```
 
 See [Python governance wrapper](docs/python/index.md) for the 0.1.3 package
 scope and validation flow.

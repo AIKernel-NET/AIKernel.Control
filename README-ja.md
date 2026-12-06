@@ -1,6 +1,6 @@
 # AIKernel.Control
 
-方針、CPU、GPU、エミュレーション、診断を扱うControl Planeの現行パッケージは `0.3.0.1` です。
+方針、CPU、GPU、エミュレーション、診断を扱う Control Plane の NuGet 0.4.0 は .NET 11 向けです。
 
 [English README](README.md)
 
@@ -17,9 +17,7 @@ AIOS SDK において、AIKernel.Control は governance / security / physical
 execution layer です。semantic graph を明示的な policy、決定論的 scheduler、
 diagnostics、execution engine へ接続し、AIOS distribution の制御層を構成します。
 
-AIKernel には、公式 AIOS ディストリビューションである **AIKernel.Monolith** もあります。
-Monolith は 0.1.x 系の安定化後に、governance / control-plane layer を他の
-SDK layer と統合する標準 AIOS として開発が開始されています。
+Linux x64 向けの [AIKernel.Monolith 0.0.0 プレビュー](https://aikernel.net/guides/0-4-0/monolith/) は、aik CLI 0.4.0 で公式の署名付きカタログから導入できます。
 
 ## リポジトリの役割
 
@@ -38,7 +36,7 @@ Runtime 依存になることを防ぎます。
 Control は AIKernel.Demo に依存しません。Demo は Control を利用する側であり、
 Control は独立した Runtime Surface として動作します。
 
-NuGet の現行系列は 0.3.0.1 です。PyPI の aikernel-governance は独立した版管理です。
+Python 3.11 以上では [aikernel-governance 0.4.0](https://pypi.org/project/aikernel-governance/0.4.0/) を使用します。
 
 ## クイックスタート
 
@@ -47,15 +45,15 @@ GPU や model asset を bind する前に、deterministic な Emulator と CPU p
 経由で mount します。
 
 ```bash
-dotnet add package AIKernel.Control --version 0.3.0.1
+dotnet add package AIKernel.Control --version 0.4.0
 ```
 
 host の依存面を小さくしたい場合のみ、split package を直接導入します。
 
 ```bash
-dotnet add package AIKernel.Control.Core --version 0.3.0.1
-dotnet add package AIKernel.Control.CPU --version 0.3.0.1
-dotnet add package AIKernel.Control.Emulator --version 0.3.0.1
+dotnet add package AIKernel.Control.Core --version 0.4.0
+dotnet add package AIKernel.Control.CPU --version 0.4.0
+dotnet add package AIKernel.Control.Emulator --version 0.4.0
 ```
 
 repository surface を検証します。
@@ -129,11 +127,7 @@ CTG Control surface は意図的に狭く保ちます。
 
 ## Python Wrapper 参照
 
-`aikernel-governance` は、AIKernel.Control の public governance surface を
-Python から扱うために予約している wrapper 名です。
-
-0.1.3 development line では 同期 Python wrapper を公開します。既存の
-Python 関連資料は、参考および将来明示的に予定される Python release のために残します。
+`aikernel-governance` は AIKernel.Control の統治機能を Python から扱うための公開パッケージです。
 
 C# package の境界を、単一の Python API として公開します。
 
@@ -245,19 +239,20 @@ dotnet build AIKernel.Control.slnx
 .NET host では標準 Control surface の入口 package を使用します。
 
 ```bash
-dotnet add package AIKernel.Control --version 0.3.0.1
+dotnet add package AIKernel.Control --version 0.4.0
 ```
 
 依存面を小さくしたい host だけが split package を直接導入します。
 
 ```bash
-dotnet add package AIKernel.Control.Core --version 0.3.0.1
-dotnet add package AIKernel.Control.CPU --version 0.3.0.1
-dotnet add package AIKernel.Control.Emulator --version 0.3.0.1
+dotnet add package AIKernel.Control.Core --version 0.4.0
+dotnet add package AIKernel.Control.CPU --version 0.4.0
+dotnet add package AIKernel.Control.Emulator --version 0.4.0
 ```
 
-Python wrapper は 0.1.3 public package line に同期した
-`aikernel-governance` として公開します。
+```bash
+python -m pip install aikernel-governance==0.4.0
+```
 
 0.1.3 の package scope と validation flow は
 [Python governance wrapper](docs/python/index-ja.md) を参照してください。
